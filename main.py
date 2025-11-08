@@ -73,7 +73,7 @@ class ResearchAssistant:
         
     def search_papers(self, query: str, limit: int = 10) -> List[Paper]:
         """Search for papers using Semantic Scholar API"""
-        # headers = {"x-api-key": self.ss_key}
+        headers = {"x-api-key": self.ss_key}
         params = {
             "query": query,
             "limit": limit,
@@ -81,7 +81,7 @@ class ResearchAssistant:
         }
         
         try:
-            response = requests.get(self.base_url, params=params, timeout=30)
+            response = requests.get(self.base_url, headers=headers, params=params, timeout=30)
 
             if response.status_code != 200:
                 st.error(f"API Error: {response.text}")
